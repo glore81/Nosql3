@@ -1,0 +1,16 @@
+{
+  "_id": {"$oid": "6741a4e09f1b2e0012ab3601"},
+  "orderNumber": "ORD-2026-0048",
+  "customerId": {"$oid": "6741a3d09f1b2e0012ab3501"},
+  "items": [
+    {
+      "bookId": {"$oid": "6741a2c09f1b2e0012ab3401"},
+      "title": "Good Omens",
+      "price": {"$numberDecimal": "6490.00"},
+      "quantity": 3
+    }
+  ],
+  "total": {"$numberDecimal": "19470.00"},
+  "status": "shipped",
+  "createdAt": {"$date": "2026-09-18T14:20:00Z"}
+}
