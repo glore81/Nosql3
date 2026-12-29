@@ -1,0 +1,27 @@
+{
+  "_id": { "$oid": "6741a2c09f1b2e0012ab3401" },
+  "isbn": "9780060853983",
+  "title": "Good Omens",
+  "authors": [
+    { "_id": { "$oid": "6741a1509f1b2e0012ab3101" }, "name": "Terry Pratchett" },
+    { "_id": { "$oid": "6741a1509f1b2e0012ab3102" }, "name": "Neil Gaiman" }
+  ],
+  "description": "An angel and a demon team up to stop the end of the world.",
+  "genres": ["fantasy", "humor"],
+  "language": "en",
+  "publishedYear": 2006,
+  "price": { "$numberDecimal": "6490.00" },
+  "stock": 34,
+  "ratingAvg": 4.6,
+  "ratingCount": 128,
+  "recentReviews": [
+    {
+      "reviewId": { "$oid": "6752b7d19f1b2e0012ab7755" },
+      "customerName": "Aigerim S.",
+      "rating": 5,
+      "text": "Very funny, I finished it in two evenings.",
+      "createdAt": { "$date": "2026-09-14T17:42:00Z" }
+    }
+  ],
+  "updatedAt": { "$date": "2026-09-14T17:42:00Z" }
+}
