@@ -1,0 +1,8 @@
+{
+  "_id": { "$oid": "6741a1509f1b2e0012ab3101" },
+  "name": "Terry Pratchett",
+  "bio": "English author of humorous fantasy, best known for the Discworld series.",
+  "country": "United Kingdom",
+  "birthYear": 1948,
+  "updatedAt": { "$date": "2026-08-20T09:15:00Z" }
+}
