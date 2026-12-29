@@ -1,0 +1,16 @@
+{
+  "_id": {
+    "$oid": "6752b7d19f1b2e0012ab7755"
+  },
+  "bookId": {
+    "$oid": "6741a2c09f1b2e0012ab3401"
+  },
+  "customerId": {
+    "$oid": "6741a3d09f1b2e0012ab3502"
+  },
+  "rating": 5,
+  "text": "Very funny, I finished it in two evenings.",
+  "createdAt": {
+    "$date": "2026-09-14T17:42:00Z"
+  }
+}
