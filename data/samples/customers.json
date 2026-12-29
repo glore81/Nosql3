@@ -1,0 +1,15 @@
+{
+  "_id": {"$oid": "6741a3d09f1b2e0012ab3501"},
+  "email": "alina@example.com",
+  "fullName": "Alina Sokolova",
+  "phone": "+77000001234",
+  "registeredAt": {"$date": "2026-08-15T09:30:00Z"},
+  "addresses": [
+    {
+      "label": "Home",
+      "city": "Almaty",
+      "street": "Abay Avenue 42",
+      "postalCode": "050000"
+    }
+  ]
+}
