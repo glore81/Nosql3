@@ -1,4 +1,4 @@
-// Q4 (operation 4). Can the customer place an order for one copy?
+// Q4 (operation 3). Can the customer place an order for one copy?
 const customer = db.customers.findOne({email:"reader1@example.com"})
 if(!customer) throw Error("Unknown customer")
 const book = db.books.findOneAndUpdate({title:"Good Omens",stock:{$gt:0}},
