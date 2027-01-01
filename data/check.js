@@ -9,5 +9,5 @@ for(const [from,field,to] of [
   steps.push({$match:{found:{$size:0}}})
   const errors = db.getCollection(from).aggregate(steps).toArray()
   print(from+"."+field+" missing: "+errors.length)
-  assert.eq(errors.length,0)
+  if(errors.length !== 0) throw new Error(from+"."+field+" has "+errors.length+" missing references")
 }
