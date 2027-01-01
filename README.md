@@ -1,8 +1,11 @@
 # Online Bookstore · Midterm
 
 **Course:** Advanced Databases (NoSQL) 
-**Group:** SE-2527  
+
+**Group:** SE-2527
+
 **Team:** Aldiyar Temkeshev, Daniyar Baikanov, Mansur Nursultanov  
+
 **Topic:** Topic 1 — Online Bookstore
 
 This repository implements a working MongoDB database for an online bookstore based on the revised data model from Assignment 3, including strict `$jsonSchema` validation, deterministic synthetic data generation and import, referential integrity checks, 11 workload and maintenance queries, and a Node.js driver script.
