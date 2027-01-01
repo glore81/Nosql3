@@ -16,10 +16,13 @@ MongoDB fits this workload better than a normalized SQL database because a singl
 
 ![Use Case Diagram](UseCases.png)
 ![Sequence Diagram](Sequence.png)
-Main read operation verified against Assignment 3.
+In our workload the book page is opened 60,000 times a day and must load in under 50 ms, while about 100 orders are placed. This is why one `findOne` returns the whole page.
 
 ## 2. Model
 ![Collection Relationship Diagram](screenshots/crd.png)
+The structure and relationships are the same as in Assignment 3. The final diagram also shows field types and the `books` fields that were missing: `isbn`, `description`, `language`, `publishedYear`, and `updatedAt`.
+
+Renaming an author takes two writes: first `authors`, then the copies in `books`. If the second write fails, the books keep the old name. Q11 searches by `_id`, so it can safely be run again. Old orders do not change because they are snapshots.
 
 ## 3. Validation
 All five collections reject invalid writes with `validationLevel: "strict"` and `validationAction: "error"`. A book must have at least one author, an order needs 1–20 line items, and a customer can save up to five addresses. `Decimal128` stores prices and `Int32` stores quantities. The validation test (`schema/reject.js`) tries to insert a review with `rating: 6`, where only `1–5` is allowed, expecting error code `121`.
@@ -47,7 +50,7 @@ printjson(db.books.find({
     {$or:[{title:/River/i},{"authors.name":/Lake/i}]}],
   $nor:[{genres:"horror"},{genres:"adult"}],
   title:{$not:/abridged/i},price:{$lte:7000}
-},{_id:0,title:1,price:1}).sort({price:1,title:1}).limit(20).toArray())
+},{_id:0,title:1,language:1,price:1}).sort({price:1,title:1}).limit(20).toArray())
 ~~~
 ![Q2 result](screenshots/q2.png)
 
