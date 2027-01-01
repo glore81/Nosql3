@@ -19,9 +19,8 @@ MongoDB fits this workload better than a normalized SQL database because a singl
 Main read operation verified against Assignment 3.
 
 ## 2. Model
-Insert the diagram from `CRD.md`. Compare it with the team's Assignment 3 diagram and note any feedback-driven adjustments (such as keeping `isbn`, `language`, `publishedYear`, `updatedAt`, and up to five `recentReviews` on `books`).
-
-Updating an author requires two writes (`authors` and `books.authors.$.name`). If the second write fails, copied names become stale. Rerun Q11 with the same ID and name and verify Q07 for the corrected ID. Historical order snapshots stay unchanged. In production, multi-collection updates like Q04 and Q11 should run inside a replica-set transaction.
+![Collection Relationship Diagram](screenshots/CRD.png)
+Full diagram source: [CRD.md](CRD.md)
 
 ## 3. Validation
 All five collections reject invalid writes with `validationLevel: "strict"` and `validationAction: "error"`. A book must have at least one author, an order needs 1–20 line items, and a customer can save up to five addresses. `Decimal128` stores prices and `Int32` stores quantities. The validation test (`schema/reject.js`) tries to insert a review with `rating: 6`, where only `1–5` is allowed, expecting error code `121`.
