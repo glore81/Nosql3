@@ -155,7 +155,7 @@ printjson(db.books.updateMany({"authors._id":id},{$set:{"authors.$.name":name},$
 ![Q11 result](screenshots/q11.png)
 
 ### App driver check
-`app/main.js` reads the book "Good Omens" with `findOne` (operation 1) and adds one copy to its stock with `updateOne` (operation 6). The connection string is read from the `MONGODB_URI` environment variable.
+`app/main.js` reads the book "Good Omens" with `findOne` (operation 1) and adds one copy to its stock with `updateOne` (operation 6). The connection string is read from the `MONGODB_URI` environment variable. Run with `node --env-file=.env app/main.js`.
 
 ![Node.js driver output part 1](screenshots/main.png)
 ![Node.js driver output part 2](screenshots/main2.png)
