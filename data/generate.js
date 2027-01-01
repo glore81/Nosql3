@@ -48,10 +48,11 @@ for(let i=0;i<240;i++){
     items,total:money(Number(book.price.$numberDecimal)*quantity),
     status:i===239?"pending":["delivered","delivered","shipped","cancelled"][random(4)],createdAt:date(90+i)})
 }
+const ratingsPool = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5]
 for(let i=0;i<180;i++){
   const b = pickBook()
   const c = customers[random(120)]
-  const rating = 1+random(5)
+  const rating = ratingsPool[random(ratingsPool.length)]
   const text = ["Hard to follow.","Slow opening.","An enjoyable read.","Strong ending.","Loved the characters."][rating-1]
   const review = {_id:id(3000+i),bookId:b._id,customerId:c._id,rating,text,createdAt:date(100+i)}
   reviews.push(review)
