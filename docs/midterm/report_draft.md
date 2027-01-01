@@ -19,8 +19,19 @@ MongoDB fits this workload better than a normalized SQL database because a singl
 Main read operation verified against Assignment 3.
 
 ## 2. Model
-![Collection Relationship Diagram](screenshots/CRD.png)
-Full diagram source: [CRD.md](CRD.md)
+![Collection Relationship Diagram](../a3/Online_Bookstore_CRD.png)
+
+~~~mermaid
+erDiagram
+    AUTHORS }|--o{ BOOKS : "authors[1..5] copies id and name"
+    CUSTOMERS ||--o{ ORDERS : customerId
+    CUSTOMERS ||--o{ REVIEWS : customerId
+    BOOKS ||--o{ REVIEWS : bookId
+    BOOKS }|--o{ ORDERS : "items[1..20] snapshot"
+    CUSTOMERS ||--o{ ADDRESS : "embedded 0..5"
+    BOOKS ||--o{ PREVIEW : "embedded 0..5"
+    REVIEWS ||--o| PREVIEW : reviewId
+~~~
 
 ## 3. Validation
 All five collections reject invalid writes with `validationLevel: "strict"` and `validationAction: "error"`. A book must have at least one author, an order needs 1–20 line items, and a customer can save up to five addresses. `Decimal128` stores prices and `Int32` stores quantities. The validation test (`schema/reject.js`) tries to insert a review with `rating: 6`, where only `1–5` is allowed, expecting error code `121`.
